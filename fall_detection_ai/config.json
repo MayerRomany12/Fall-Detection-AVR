@@ -1,0 +1,98 @@
+{
+  "threshold": 0.95,
+  "consecutive": 1,
+  "step": 10,
+  "window": 200,
+  "fs": 50,
+  "baseline_threshold_g": 3.200000000000002,
+  "parameters": 8464,
+  "epochs_run": 29,
+  "test_subjects": [
+    "SA03",
+    "SA15",
+    "SA16",
+    "SA17",
+    "SE07",
+    "SE11",
+    "SE14"
+  ],
+  "val_subjects": [
+    "SA06",
+    "SA13",
+    "SA14",
+    "SA18",
+    "SE01",
+    "SE02"
+  ],
+  "window_level": {
+    "baseline": {
+      "precision": 0.6826923076923077,
+      "recall": 0.9466666666666667,
+      "f1": 0.7932960893854749,
+      "accuracy": 0.8623255813953489,
+      "cm": [
+        [
+          1929,
+          396
+        ],
+        [
+          48,
+          852
+        ]
+      ]
+    },
+    "transformer": {
+      "precision": 0.9526881720430107,
+      "recall": 0.9844444444444445,
+      "f1": 0.9683060109289617,
+      "accuracy": 0.982015503875969,
+      "cm": [
+        [
+          2281,
+          44
+        ],
+        [
+          14,
+          886
+        ]
+      ]
+    }
+  },
+  "event_level": {
+    "baseline": [
+      0.7573333333333333,
+      0.9466666666666667,
+      0.8414814814814815
+    ],
+    "transformer": {
+      "accuracy": 0.9313850063532402,
+      "precision": 0.8596491228070176,
+      "recall": 0.98,
+      "f1": 0.9158878504672897,
+      "cm": [
+        [
+          439,
+          48
+        ],
+        [
+          6,
+          294
+        ]
+      ]
+    }
+  },
+  "errors": {
+    "false alarm D06": 9,
+    "false alarm D12": 11,
+    "false alarm D13": 5,
+    "false alarm D14": 1,
+    "false alarm D19": 7,
+    "missed F10": 1,
+    "missed F13": 2,
+    "missed F11": 1,
+    "false alarm D16": 7,
+    "false alarm D17": 8,
+    "missed F08": 1,
+    "missed F15": 1
+  }
+}
