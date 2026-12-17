@@ -1,0 +1,9 @@
+support fusion PASS
+missing support PASS
+TX frame PASS
+multiple events PASS
+strap recovery PASS
+gap and sensor recovery PASS
+debounce PASS
+buzzer timing PASS
+TX backpressure PASS

@@ -1,0 +1,3 @@
+event FIFO order, overflow accounting, no duplicate PASS
+signed raw data encoding PASS
+partial RX timeout, resync, sticky UART fault PASS

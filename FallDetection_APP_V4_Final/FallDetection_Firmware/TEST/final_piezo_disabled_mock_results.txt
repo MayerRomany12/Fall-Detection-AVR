@@ -1,0 +1,8 @@
+hardware adapter nominal / optional peripherals PASS
+late sensor completion / quarantine / resume PASS
+ADXL initialization timeout and late recovery PASS
+ADXL terminal init error fail-closed PASS
+ADXL read error and retry PASS
+missed schedule slots are not fabricated PASS
+strap recovery PASS
+UART RX quarantine / TX blocked / event drained PASS

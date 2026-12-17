@@ -1,0 +1,67 @@
+1600 sample decisions matched
+support fusion PASS
+missing support PASS
+TX frame PASS
+multiple events PASS
+strap recovery PASS
+gap and sensor recovery PASS
+debounce PASS
+buzzer timing PASS
+TX backpressure PASS
+1,1
+2,1
+3,1
+4,1
+5,1
+6,1
+7,1
+8,1
+9,1
+10,1
+11,1
+12,1
+13,1
+14,1
+15,1
+16,1
+17,1
+18,1
+19,1
+20,1
+21,1
+22,1
+23,1
+24,1
+25,1
+26,1
+27,1
+total=27 passed=27 failed=0 first_failure=0 line=0
+startup_data_ok=1 initial_total=27
+event FIFO order, overflow accounting, no duplicate PASS
+signed raw data encoding PASS
+partial RX timeout, resync, sticky UART fault PASS
+3400 rows matched across 16 simulated sequences, 15 output fields per row
+hardware adapter nominal / optional peripherals PASS
+late sensor completion / quarantine / resume PASS
+ADXL initialization timeout and late recovery PASS
+ADXL terminal init error fail-closed PASS
+ADXL read error and retry PASS
+missed schedule slots are not fabricated PASS
+strap recovery PASS
+UART RX quarantine / TX blocked / event drained PASS
+hardware adapter nominal / optional peripherals PASS
+late sensor completion / quarantine / resume PASS
+ADXL initialization timeout and late recovery PASS
+ADXL terminal init error fail-closed PASS
+ADXL read error and retry PASS
+missed schedule slots are not fabricated PASS
+strap recovery PASS
+UART RX quarantine / TX blocked / event drained PASS
+hardware adapter nominal / optional peripherals PASS
+late sensor completion / quarantine / resume PASS
+ADXL initialization timeout and late recovery PASS
+ADXL terminal init error fail-closed PASS
+ADXL read error and retry PASS
+missed schedule slots are not fabricated PASS
+strap recovery PASS
+UART RX quarantine / TX blocked / event drained PASS
