@@ -6,7 +6,7 @@
 #define IMPACT 500u
 #define LOW_G 128u
 #define STILL_DELTA 25u
-#define GRAVITY_MIN 200u
+#define GRAVITY_MIN 160u
 #define GRAVITY_MAX 320u
 /* Broad software validation limits, not a claim about configured sensor range. */
 #define ACC_RAW_MIN (-4096)
