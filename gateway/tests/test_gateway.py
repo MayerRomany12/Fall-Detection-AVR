@@ -800,6 +800,76 @@ class TabletopShakeTests(unittest.TestCase):
         )
         self.assertEqual(len(pub.fall_events), 2)
 
+    def test_piezo_dc_bias_adapts_and_does_not_false_trigger(self) -> None:
+        pub = InMemoryPublisher()
+        cfg = GatewayConfig(
+            device_id="device_001",
+            owner_uid="uid-test",
+            axis_map=parse_axis_map("x,-z,y"),
+            tabletop_shake=True,
+            tabletop_delta_ms2=10.0,
+            require_support=True,
+            velostat_delta=60,
+            piezo_threshold=24,
+            fusion_window_s=2.5,
+        )
+        pipe = FallGatewayPipeline(config=cfg, publisher=pub, ml_bridge=None)
+        t0 = datetime(2026, 12, 18, 16, 0, 0, tzinfo=timezone.utc)
+
+        # Warm up 35 frames with steady piezo DC offset (piezo_q=22 -> piezo=88)
+        for i in range(35):
+            pipe.process_frame(
+                SampleFrame(
+                    ms=i * 20,
+                    x_raw=9,
+                    y_raw=-13,
+                    z_raw=193,
+                    pressure=420,
+                    piezo_q=22,
+                    strap=True,
+                    acc_ok=True,
+                    pressure_ok=True,
+                    piezo_ok=True,
+                ),
+                now_utc=t0 + timedelta(milliseconds=i * 20),
+            )
+
+        # Shaking ADXL345 alone while piezo remains steady at 88 must NOT trigger fall
+        pipe.process_frame(
+            SampleFrame(
+                ms=1000,
+                x_raw=360,
+                y_raw=-13,
+                z_raw=193,
+                pressure=420,
+                piezo_q=22,
+                strap=True,
+                acc_ok=True,
+                pressure_ok=True,
+                piezo_ok=True,
+            ),
+            now_utc=t0 + timedelta(milliseconds=1000),
+        )
+        self.assertEqual(len(pub.fall_events), 0)
+
+        # Shaking ADXL345 + real piezo spike (piezo_q=36 -> 144, delta=56 >= 24) triggers 1 fall
+        pipe.process_frame(
+            SampleFrame(
+                ms=1060,
+                x_raw=360,
+                y_raw=-13,
+                z_raw=193,
+                pressure=420,
+                piezo_q=36,
+                strap=True,
+                acc_ok=True,
+                pressure_ok=True,
+                piezo_ok=True,
+            ),
+            now_utc=t0 + timedelta(milliseconds=1060),
+        )
+        self.assertEqual(len(pub.fall_events), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

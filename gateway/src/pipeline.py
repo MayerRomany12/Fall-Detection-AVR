@@ -81,6 +81,8 @@ class FallGatewayPipeline:
         self._last_strap: bool = True
         self._velo_baseline: Optional[float] = None
         self._velo_samples: int = 0
+        self._piezo_baseline: Optional[float] = None
+        self._piezo_samples: int = 0
         self._last_acc_impact_ts: Optional[float] = None
         self._last_acc_impact_conf: float = 0.96
         self._last_support_ts: Optional[float] = None
@@ -96,6 +98,8 @@ class FallGatewayPipeline:
             self._recent_high_dyn_count = 0
             self._velo_baseline = None
             self._velo_samples = 0
+            self._piezo_baseline = None
+            self._piezo_samples = 0
             self._last_acc_impact_ts = None
             self._last_support_ts = None
             self._clear_suppress_until_ts = 0.0
@@ -167,9 +171,24 @@ class FallGatewayPipeline:
             piezo_adc = frame.piezo_q * 4
             self._last_piezo = piezo_adc
             self._window_peak_piezo = max(self._window_peak_piezo, piezo_adc)
-            if piezo_adc >= self.config.piezo_threshold:
-                self._last_support_ts = now_ts
-                self._last_support_label = f"piezo({piezo_adc})"
+            if self._piezo_baseline is None:
+                self._piezo_baseline = float(piezo_adc)
+                self._piezo_samples = 1
+            elif self._piezo_samples < 25:
+                self._piezo_baseline = (
+                    self._piezo_baseline + 0.15 * (piezo_adc - self._piezo_baseline)
+                )
+                self._piezo_samples += 1
+            else:
+                piezo_delta = abs(piezo_adc - self._piezo_baseline)
+                if piezo_delta >= self.config.piezo_threshold:
+                    self._last_support_ts = now_ts
+                    self._last_support_label = (
+                        f"piezo(val={piezo_adc},delta={int(round(piezo_delta))})"
+                    )
+                self._piezo_baseline = (
+                    self._piezo_baseline + 0.05 * (piezo_adc - self._piezo_baseline)
+                )
 
         advisory: Optional[bytes] = None
         ai_triggered = False
@@ -503,6 +522,8 @@ class FallGatewayPipeline:
         self._recent_high_dyn_count = 0
         if self._last_velostat_ok:
             self._velo_baseline = float(self._last_velostat)
+        if self._last_piezo_ok:
+            self._piezo_baseline = float(self._last_piezo)
         self._latest_state = 0
 
     def check_review_ack(self, now_utc: Optional[datetime] = None) -> Optional[bytes]:
