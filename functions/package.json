@@ -1,0 +1,24 @@
+{
+  "name": "fall_detection_functions",
+  "description": "Cloud Functions for Fall Detection – Smart Wearable Safety System emergency emails.",
+  "scripts": {
+    "build": "tsc",
+    "serve": "npm run build && npx -y firebase-tools@latest emulators:start --only functions,firestore",
+    "deploy": "npx -y firebase-tools@latest deploy --only functions",
+    "logs": "npx -y firebase-tools@latest functions:log"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.1.0",
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^6.4.17",
+    "typescript": "^5.7.2"
+  },
+  "private": true
+}

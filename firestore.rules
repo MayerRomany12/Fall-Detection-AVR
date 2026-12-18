@@ -1,0 +1,199 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following Cloud Firestore structures:
+//
+// Collection: users/{uid}
+// Document ID: Firebase Auth UID ({uid})
+// Fields:
+//   - id: string (required, immutable, must equal {uid}) - Owner UID
+//   - fullName: string (required, 1..120 chars) - Caregiver/owner display name
+//   - email: string (required, 3..254 chars, valid email) - Owner email address
+//   - linkedDeviceId: string | null (optional, if string 1..64 chars) - Linked wearable device ID
+//
+// Subcollection: users/{uid}/contacts/{contactId}
+// Document ID: Contact document ID ({contactId})
+// Fields:
+//   - id: string (required, immutable, must equal {contactId}) - Contact ID
+//   - name: string (required, 1..120 chars) - Emergency contact name
+//   - email: string (required, 3..254 chars, valid email) - Emergency contact email
+//
+// Collection: devices/{deviceId} (Provisioned & updated exclusively by Admin SDK)
+// Document ID: Hardware device ID ({deviceId})
+// Fields:
+//   - deviceId: string - Hardware device identifier
+//   - ownerUid: string - Firebase Auth UID of the device owner
+//   - sensorName: string - Sensor identifier (e.g. "ADXL345")
+//   - deviceInfo: string - Human-readable device description
+//
+// Subcollection: devices/{deviceId}/telemetry/{docId} (Written exclusively by Python Gateway via Admin SDK)
+// Document ID: Telemetry snapshot ID (e.g. "latest")
+// Fields:
+//   - sensorName, deviceInfo, x, y, z, isConnected, isFallDetected, lastDataReceived, recentSamples
+//
+// Collection: fallEvents/{eventId} (Created exclusively by Python Gateway via Admin SDK)
+// Document ID: Collision-safe event ID ({deviceId}_b{bootSession}_e{eventCounter}_{epochSec})
+// Fields:
+//   - id: string (immutable)
+//   - deviceId: string (immutable)
+//   - ownerUid: string (immutable)
+//   - eventType: string (immutable, "Fall Detected")
+//   - timestamp: timestamp (immutable)
+//   - status: string ("needsAttention" | "reviewed"; clients may only transition needsAttention -> reviewed)
+//   - reviewedAt: timestamp | null (clients set timestamp when marking reviewed)
+//   - deviceInfo, sensorData, triggerSource, aiProbability, emailDeliveryStatus, notifiedCount (immutable to clients)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is authenticated via Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Alias matching standard naming for signed-in checks
+    function isSignedIn() {
+      return isAuthenticated();
+    }
+
+    // Check if the signed-in user owns the path identified by userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the signed-in user owns the existing document via ownerUid
+    function isResourceOwner() {
+      return isAuthenticated() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Check if the signed-in user owns the parent device document
+    function isDeviceOwner(deviceId) {
+      return isAuthenticated() &&
+             exists(/databases/$(database)/documents/devices/$(deviceId)) &&
+             get(/databases/$(database)/documents/devices/$(deviceId)).data.ownerUid == request.auth.uid;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate only allowed fields exist
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string length bounds
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    // Validate email format and RFC length bounds (3..254)
+    function isValidEmail(email) {
+      return validStringLength(email, 3, 254) &&
+             email.matches("^[^@\\s]+@[^@\\s]+$");
+    }
+
+    // Validate optional nullable string field (absent, null, or bounded string)
+    function isValidOptionalNullableString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             data[field] == null ||
+             validStringLength(data[field], minLen, maxLen);
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidUser(data, uid) {
+      return hasRequiredFields(['id', 'fullName', 'email']) &&
+             hasOnlyAllowedFields(['id', 'fullName', 'email', 'linkedDeviceId']) &&
+             data.id is string &&
+             data.id == uid &&
+             validStringLength(data.fullName, 1, 120) &&
+             isValidEmail(data.email) &&
+             isValidOptionalNullableString(data, 'linkedDeviceId', 1, 64);
+    }
+
+    function isValidContact(data, contactId) {
+      return hasRequiredFields(['id', 'name', 'email']) &&
+             hasOnlyAllowedFields(['id', 'name', 'email']) &&
+             data.id is string &&
+             data.id == contactId &&
+             validStringLength(data.name, 1, 120) &&
+             isValidEmail(data.email);
+    }
+
+    function isValidFallEventReviewUpdate() {
+      return resource.data.status == 'needsAttention' &&
+             request.resource.data.status is string &&
+             request.resource.data.status == 'reviewed' &&
+             request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewedAt']) &&
+             request.resource.data.reviewedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Caregiver / wearable owner profile
+    match /users/{uid} {
+      allow get: if isOwner(uid);
+      allow list: if false;
+      allow create: if isOwner(uid) && isValidUser(request.resource.data, uid);
+      allow update: if isOwner(uid) &&
+                       isValidUser(request.resource.data, uid) &&
+                       request.resource.data.id == resource.data.id;
+      allow delete: if false;
+
+      // Emergency email contacts owned by {uid}
+      match /contacts/{contactId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidContact(request.resource.data, contactId);
+        allow update: if isOwner(uid) &&
+                         isValidContact(request.resource.data, contactId) &&
+                         request.resource.data.id == resource.data.id;
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    // Physical wearable device registry (managed server-side via Admin SDK)
+    match /devices/{deviceId} {
+      allow get: if isAuthenticated() &&
+                    resource != null &&
+                    resource.data.ownerUid == request.auth.uid;
+      allow list, create, update, delete: if false;
+
+      // Real-time device telemetry snapshots (written exclusively by Python Gateway via Admin SDK)
+      match /telemetry/{docId} {
+        allow get: if isDeviceOwner(deviceId);
+        allow list, create, update, delete: if false;
+      }
+    }
+
+    // Confirmed fall detection events (created by Python Gateway; owner may mark reviewed)
+    match /fallEvents/{eventId} {
+      allow read: if isResourceOwner();
+      allow create, delete: if false;
+      allow update: if isSignedIn() &&
+                       isResourceOwner() &&
+                       isValidFallEventReviewUpdate();
+    }
+
+    // Default deny-all fallback for any unspecified collections or documents
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

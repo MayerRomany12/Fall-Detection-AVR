@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "576806614344",
+    "project_id": "fall-detection-app-7429",
+    "storage_bucket": "fall-detection-app-7429.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:576806614344:android:5fa29f779d2a1e458faf7d",
+        "android_client_info": {
+          "package_name": "com.safety.falldetection"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1F7lbQegBX9r3_uRk87ibtG8cK9uJKQI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
