@@ -8,6 +8,7 @@ $gatewayArgs = @(
   "--baud", "9600",
   "--axis-map", "x,-z,y",
   "--tabletop-shake",
+  "--tabletop-delta", "7.5",
   "--require-support",
   "--publisher", "firestore",
   "--credentials", "C:\keys\fall-detection-admin.json",
