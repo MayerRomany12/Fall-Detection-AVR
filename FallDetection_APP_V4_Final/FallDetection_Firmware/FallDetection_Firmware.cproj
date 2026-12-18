@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="14.0">
   <PropertyGroup>
     <SchemaVersion>2.0</SchemaVersion>
@@ -147,12 +147,6 @@
     <Compile Include="HAL\LCD\LCD_program.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="HAL\LED\LED_interface.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="HAL\LED\LED_program.c">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="HAL\MICROSWITCH\MICROSWITCH_interface.h">
       <SubType>compile</SubType>
     </Compile>
@@ -284,7 +278,6 @@
     <Folder Include="HAL\ADXL345" />
     <Folder Include="HAL\LCD" />
     <Folder Include="HAL\MICROSWITCH" />
-    <Folder Include="HAL\LED" />
     <Folder Include="HAL\PIEZO" />
     <Folder Include="HAL\VELOSTAT" />
     <Folder Include="MCAL" />

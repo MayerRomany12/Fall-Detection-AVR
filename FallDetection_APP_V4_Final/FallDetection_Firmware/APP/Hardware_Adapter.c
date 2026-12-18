@@ -12,7 +12,6 @@
 #include "../HAL/PIEZO/PIEZO_interface.h"
 #include "../HAL/MICROSWITCH/MICROSWITCH_interface.h"
 #include "../HAL/LCD/LCD_interface.h"
-#include "../HAL/LED/LED_interface.h"
 #include "../HAL/BUZZER/BUZZER_interface.h"
 
 volatile uint32_t hw_samples_processed,hw_missed_slots,hw_late_slots;
@@ -29,9 +28,6 @@ static char *const labels[]={
     "NORMAL          ","SUSPECTED       ","FALL CONFIRMED  ",
     "FALL ALERT      ","CHECK SENSOR    "
 };
-#endif
-#if BOARD_ENABLE_BLUE_LED
-static uint8_t blue_ready;
 #endif
 #if BOARD_ENABLE_BUZZER
 static uint8_t buzzer_ready;
@@ -63,9 +59,6 @@ void HW_Init(void)
     lcd_phase=0;shown=255;lcd_ready=LCD_Init();
 #endif
     /* Do not call LED_Init/SetState for PC0/PC1. They belong to TWI! */
-#if BOARD_ENABLE_BLUE_LED
-    blue_ready=LED_Init(LED_BLUE);
-#endif
 #if BOARD_ENABLE_BUZZER
     buzzer_ready=BUZZER_Init(BOARD_BUZZER_PORT,BOARD_BUZZER_PIN);
 #endif
@@ -195,9 +188,6 @@ static void service_outputs(uint32_t now)
     alert_on=led_red || ai_alert_active;
     /* Use live timer for the physical beep pattern, not synthetic time. */
     buzzer=alert_on && ((now/BEEP_MS)%2u==0);
-#if BOARD_ENABLE_BLUE_LED
-    if(blue_ready) LED_SetState(LED_BLUE,led_blue);
-#endif
 #if BOARD_ENABLE_BUZZER
     if(buzzer_ready) BUZZER_SetState(buzzer);
 #endif

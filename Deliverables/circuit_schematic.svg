@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" width="1180" height="760" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1180" height="760" fill="#ffffff"/>
+  <text x="590" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Complete Hardware Circuit Schematic — ATmega32A (Eta32-MINI)</text>
+  <text x="590" y="54" text-anchor="middle" font-size="12" fill="#475569">16 MHz External Crystal • Dual Power Rails (5V USB &amp; 3.3V Sensor Supply) • Common Ground</text>
+
+  <!-- Legend -->
+  <rect x="24" y="68" width="1132" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <line x1="42" y1="85" x2="72" y2="85" stroke="#dc2626" stroke-width="3"/>
+  <text x="80" y="89" font-size="11.5" font-weight="700" fill="#991b1b">+5V Rail (USB / VCC / AVCC)</text>
+  <line x1="270" y1="85" x2="300" y2="85" stroke="#ea580c" stroke-width="3"/>
+  <text x="308" y="89" font-size="11.5" font-weight="700" fill="#9a3412">+3.3V Rail (ADXL345 &amp; I2C Pull-ups)</text>
+  <line x1="560" y1="85" x2="590" y2="85" stroke="#0f172a" stroke-width="3"/>
+  <text x="598" y="89" font-size="11.5" font-weight="700" fill="#0f172a">GND (Common Reference)</text>
+  <line x1="790" y1="85" x2="820" y2="85" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="828" y="89" font-size="11.5" font-weight="700" fill="#1e40af">Signal / Bus Lines</text>
+  <line x1="965" y1="85" x2="995" y2="85" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <text x="1003" y="89" font-size="11.5" font-weight="700" fill="#0f766e">LCD / Output Control</text>
+
+  <!-- Central MCU Box: ATmega32A -->
+  <rect x="430" y="135" width="320" height="530" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="430" y="135" width="320" height="42" rx="12" fill="#0f172a"/>
+  <text x="590" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">U1: ATmega32A-PU</text>
+  <text x="590" y="171" text-anchor="middle" font-size="11" fill="#cbd5e1">Eta32-MINI Board • 16 MHz • 5V Logic</text>
+
+  <!-- Left Pins of MCU -->
+  <!-- PA0 -->
+  <rect x="430" y="196" width="112" height="24" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="436" y="212" font-size="10.5" font-weight="700" fill="#0f172a">40: PA0 (ADC0)</text>
+  <!-- PA1-PA6 -->
+  <rect x="430" y="240" width="112" height="108" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="436" y="258" font-size="10" font-weight="700" fill="#0f172a">39: PA1 (LCD RS)</text>
+  <text x="436" y="275" font-size="10" font-weight="700" fill="#0f172a">38: PA2 (LCD EN)</text>
+  <text x="436" y="292" font-size="10" font-weight="700" fill="#0f172a">37: PA3 (LCD D4)</text>
+  <text x="436" y="309" font-size="10" font-weight="700" fill="#0f172a">36: PA4 (LCD D5)</text>
+  <text x="436" y="326" font-size="10" font-weight="700" fill="#0f172a">35: PA5 (LCD D6)</text>
+  <text x="436" y="343" font-size="10" font-weight="700" fill="#0f172a">34: PA6 (LCD D7)</text>
+  <!-- PA7 -->
+  <rect x="430" y="366" width="112" height="24" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="436" y="382" font-size="10.5" font-weight="700" fill="#0f172a">33: PA7 (ADC7)</text>
+  <!-- PB3 -->
+  <rect x="430" y="422" width="112" height="24" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="436" y="438" font-size="10" font-weight="700" fill="#0f172a">4: PB3 (STRAP_SW)</text>
+  <!-- XTAL & RESET & POWER LEFT -->
+  <rect x="430" y="480" width="118" height="44" fill="#fef3c7" stroke="#b45309"/>
+  <text x="436" y="498" font-size="10" font-weight="700" fill="#78350f">13: XTAL1 (16 MHz)</text>
+  <text x="436" y="515" font-size="10" font-weight="700" fill="#78350f">12: XTAL2 (16 MHz)</text>
+  <rect x="430" y="544" width="118" height="24" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="436" y="560" font-size="10.5" font-weight="700" fill="#991b1b">9: RESET#</text>
+  <rect x="430" y="586" width="128" height="60" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="436" y="604" font-size="9.5" font-weight="700" fill="#991b1b">10,30: VCC / AVCC (+5V)</text>
+  <text x="436" y="621" font-size="9.5" font-weight="700" fill="#991b1b">32: AREF (100nF→GND)</text>
+  <text x="436" y="638" font-size="10" font-weight="700" fill="#0f172a">11,31: GND</text>
+
+  <!-- Right Pins of MCU -->
+  <!-- PC0, PC1 -->
+  <rect x="630" y="196" width="120" height="46" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="638" y="214" font-size="11" font-weight="700" fill="#0f172a">22: PC0 (SCL)</text>
+  <text x="638" y="233" font-size="11" font-weight="700" fill="#0f172a">23: PC1 (SDA)</text>
+  <!-- PC5 Buzzer -->
+  <rect x="630" y="302" width="120" height="26" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="638" y="319" font-size="11" font-weight="700" fill="#0f172a">27: PC5 (BUZZER)</text>
+  <!-- PD0, PD1 UART -->
+  <rect x="630" y="388" width="120" height="46" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="638" y="406" font-size="11" font-weight="700" fill="#0f172a">14: PD0 (RXD)</text>
+  <text x="638" y="425" font-size="11" font-weight="700" fill="#0f172a">15: PD1 (TXD)</text>
+
+  <!-- Internal Notes inside MCU -->
+  <text x="652" y="485" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Fuses Required:</text>
+  <text x="652" y="502" text-anchor="middle" font-size="10" fill="#475569">• Ext. Crystal 16 MHz</text>
+  <text x="652" y="517" text-anchor="middle" font-size="10" fill="#475569">• JTAGEN = 1 (Disabled)</text>
+  <text x="652" y="532" text-anchor="middle" font-size="10" fill="#475569">so PC5 controls Buzzer</text>
+  <text x="652" y="555" text-anchor="middle" font-size="10" fill="#475569">• PC0/PC1 Onboard LED</text>
+  <text x="652" y="570" text-anchor="middle" font-size="10" fill="#475569">DIP Switches = OFF</text>
+
+  <!-- LEFT SIDE CIRCUITS -->
+  <!-- 1. Velostat FSR Divider -->
+  <rect x="24" y="130" width="290" height="96" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="169" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Velostat Pressure Sensor (ADC0)</text>
+  <text x="36" y="170" font-size="11" fill="#dc2626" font-weight="700">+5V ──[ Velostat FSR ]──┬──→ PA0 (ADC0)</text>
+  <text x="36" y="190" font-size="11" fill="#0f172a">                        └──[ R1 = 10 kΩ ]── GND</text>
+  <text x="36" y="212" font-size="10" fill="#475569">10-bit ADC (AVCC=5V ref). Resting ~300–500 counts.</text>
+  <line x1="314" y1="208" x2="430" y2="208" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- 2. 16x2 LCD -->
+  <rect x="24" y="238" width="290" height="106" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="169" y="257" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">16x2 Character LCD (4-Bit Mode)</text>
+  <text x="34" y="276" font-size="9.5" fill="#334155">VDD=+5V • VSS=GND • RW=GND • V0=10kΩ Pot</text>
+  <text x="34" y="294" font-size="10" fill="#0f172a">RS→PA1 | EN→PA2 | Backlight A/K→+5V/GND</text>
+  <text x="34" y="312" font-size="10" fill="#0f172a">D4→PA3 | D5→PA4 | D6→PA5 | D7→PA6</text>
+  <text x="34" y="331" font-size="9.5" fill="#475569">Non-blocking Timer0 tick FSM (no _delay_ms)</text>
+  <line x1="314" y1="294" x2="430" y2="294" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5,3"/>
+
+  <!-- 3. Piezo Disc + Protection -->
+  <rect x="24" y="356" width="290" height="94" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="169" y="375" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Piezo Disc Vibration Sensor (ADC7)</text>
+  <text x="34" y="395" font-size="10.5" fill="#0f172a">Piezo (+) ──┬──[ R_bleed = 1 MΩ ]── GND</text>
+  <text x="34" y="413" font-size="10.5" fill="#0f172a">            ├──[ D1: 5.1V Zener ]── GND</text>
+  <text x="34" y="431" font-size="10" fill="#475569">            └──→ PA7 (ADC7) | (–) ── GND</text>
+  <line x1="314" y1="378" x2="430" y2="378" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- 4. Strap Microswitch -->
+  <rect x="24" y="462" width="290" height="78" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="169" y="481" text-anchor="middle" font-size="12" font-weight="700" fill="#0e7490">Strap / Alert Ack Microswitch (PB3)</text>
+  <text x="34" y="501" font-size="10.5" fill="#0f172a">PB3 (Internal Pull-Up) ──[ SW1 NO ]── GND</text>
+  <text x="34" y="520" font-size="9.2" fill="#475569">Released = Closed (1) • Pressed (GND) = Clear Alert</text>
+  <line x1="314" y1="490" x2="365" y2="490" stroke="#2563eb" stroke-width="2"/>
+  <line x1="365" y1="490" x2="365" y2="434" stroke="#2563eb" stroke-width="2"/>
+  <line x1="365" y1="434" x2="430" y2="434" stroke="#2563eb" stroke-width="2"/>
+
+  <!-- 5. Clock, Reset, Power -->
+  <rect x="24" y="552" width="290" height="114" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="169" y="571" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">Oscillator, Reset &amp; Decoupling</text>
+  <text x="36" y="590" font-size="10.5" fill="#0f172a">• XTAL1/2: 16 MHz Quartz + 2 × 22 pF → GND</text>
+  <text x="36" y="608" font-size="10.5" fill="#991b1b">• RESET#: 10 kΩ Pull-Up to +5V (+ Reset Btn)</text>
+  <text x="36" y="626" font-size="10.5" fill="#991b1b">• VCC / AVCC: +5V + 100 nF Ceramic Caps → GND</text>
+  <text x="36" y="644" font-size="10.5" fill="#0f172a">• AREF: 100 nF Cap → GND</text>
+  <line x1="314" y1="560" x2="430" y2="560" stroke="#dc2626" stroke-width="2"/>
+  <line x1="314" y1="616" x2="430" y2="616" stroke="#dc2626" stroke-width="2"/>
+
+  <!-- RIGHT SIDE CIRCUITS -->
+  <!-- 1. ADXL345 -->
+  <rect x="835" y="130" width="320" height="145" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="995" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">ADXL345 3-Axis Accelerometer (0x53)</text>
+  <text x="850" y="172" font-size="11" fill="#9a3412" font-weight="700">VCC = +3.3V (Regulated) • GND = Common GND</text>
+  <text x="850" y="191" font-size="11" fill="#0f172a">CS = +3.3V (I2C Mode)  •  SDO/ALT = GND (0x53)</text>
+  <text x="850" y="210" font-size="11" fill="#0f172a">SCL ←── 4.7 kΩ to +3.3V ── PC0 (Pin 22)</text>
+  <text x="850" y="229" font-size="11" fill="#0f172a">SDA ←── 4.7 kΩ to +3.3V ── PC1 (Pin 23)</text>
+  <text x="850" y="252" font-size="10" fill="#475569">DATA_FORMAT = 0x0B (±16g, Full-Res, 3.9 mg/LSB)</text>
+  <text x="850" y="266" font-size="10" fill="#475569">Isolate onboard PC0/PC1 LEDs via Eta32-MINI DIPs</text>
+  <line x1="750" y1="208" x2="835" y2="208" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="750" y1="229" x2="835" y2="229" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- 2. Active Buzzer -->
+  <rect x="835" y="288" width="320" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="995" y="308" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Active Buzzer Alert Circuit (PC5)</text>
+  <text x="850" y="328" font-size="11" fill="#0f172a">PC5 (Pin 27) ──[ 1kΩ ]──▶ NPN / Onboard Buzzer</text>
+  <text x="850" y="347" font-size="10.5" fill="#475569">Active HIGH turns buzzer ON (250 ms beep cadence)</text>
+  <text x="850" y="361" font-size="10" fill="#991b1b">Requires JTAG fuse disabled so PC5 operates as GPIO</text>
+  <line x1="750" y1="315" x2="835" y2="315" stroke="#dc2626" stroke-width="2.2"/>
+
+  <!-- 3. CH340 USB-UART Bridge -->
+  <rect x="835" y="382" width="320" height="122" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="995" y="402" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730a3">CH340 USB-to-UART Bridge (COM3)</text>
+  <text x="850" y="424" font-size="11" fill="#0f172a">PD0 (RXD, Pin 14) ←──── CH340 TXD</text>
+  <text x="850" y="443" font-size="11" fill="#0f172a">PD1 (TXD, Pin 15) ────→ CH340 RXD</text>
+  <text x="850" y="463" font-size="10.5" fill="#334155">Baud: 9600 bps, 8N1 (UBRR = 103 @ 16 MHz)</text>
+  <text x="850" y="481" font-size="10.5" fill="#334155">USB VBUS (+5V) powers Eta32-MINI + 3.3V LDO</text>
+  <text x="850" y="496" font-size="10" fill="#4338ca">Connects directly to Python AI Gateway (Host PC)</text>
+  <line x1="750" y1="402" x2="835" y2="402" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="750" y1="422" x2="835" y2="422" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- 4. Power Regulation Box -->
+  <rect x="835" y="518" width="320" height="148" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="995" y="538" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Power Supply &amp; Voltage Regulation</text>
+  <text x="850" y="559" font-size="11" fill="#991b1b" font-weight="700">Input: 5.0 V USB (500 mA max port rating)</text>
+  <text x="850" y="578" font-size="10.5" fill="#0f172a">• +5.0 V Rail → ATmega32A, LCD, Buzzer, Velostat</text>
+  <text x="850" y="597" font-size="10.5" fill="#9a3412">• AMS1117-3.3 LDO (+ 10µF in/out) → +3.3 V Rail</text>
+  <text x="850" y="615" font-size="10.5" fill="#0f172a">• +3.3 V Rail → ADXL345 VCC + 4.7kΩ I2C Pull-ups</text>
+  <text x="850" y="635" font-size="10.5" fill="#166534" font-weight="700">Total Draw: ~47 mA typical / ~85 mA peak alert</text>
+  <text x="850" y="652" font-size="10" fill="#475569">Safe well below 500 mA USB 2.0 limit (~17%)</text>
+
+  <text x="590" y="720" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Note: On Eta32-MINI, ensure JTAG is disabled for PC5 (Buzzer) and onboard LED DIP switches on PC0/PC1 are OFF for TWI.</text>
+  <text x="590" y="740" text-anchor="middle" font-size="10.5" fill="#64748b">Reference Contract: FallDetection_Firmware/APP/Board_Config.h &amp; DOCS/Hardware_Contract.md</text>
+</svg>

@@ -24,9 +24,6 @@
 #ifndef BOARD_JTAG_PINS_VERIFIED
 #define BOARD_JTAG_PINS_VERIFIED 1
 #endif
-#ifndef BOARD_ENABLE_BLUE_LED
-#define BOARD_ENABLE_BLUE_LED 0
-#endif
 #ifndef BOARD_ENABLE_BUZZER
 #define BOARD_ENABLE_BUZZER 1
 #endif
@@ -53,8 +50,8 @@
 #error "Button conflicts with sensors, onboard circuits, TWI, or UART; select a verified free pin"
 #endif
 #endif
-#if (BOARD_ENABLE_BLUE_LED || BOARD_ENABLE_BUZZER) && !BOARD_JTAG_PINS_VERIFIED
-#error "Confirm JTAG and output wiring before enabling PC2 or PC5"
+#if BOARD_ENABLE_BUZZER && !BOARD_JTAG_PINS_VERIFIED
+#error "Confirm JTAG and output wiring before enabling PC5"
 #endif
 #if BOARD_ENABLE_PIEZO && (BOARD_PIEZO_CHANNEL == BOARD_PRESSURE_CHANNEL || (BOARD_PIEZO_CHANNEL >= 1 && BOARD_PIEZO_CHANNEL <= 6) || BOARD_PIEZO_CHANNEL > 7)
 #error "Piezo ADC conflicts with LCD or Velostat"
