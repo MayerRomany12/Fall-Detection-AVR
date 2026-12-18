@@ -21,7 +21,7 @@ volatile uint8_t hw_acc_init_status,hw_init_timeout,hw_adc_blocked,hw_acc_blocke
 volatile SensorData hw_last_sample;
 static SensorData sample;
 static uint32_t slot,init_start,acc_start,adc_start,init_last_service;
-static uint8_t started,active,acc_pending,adc_phase,init_service_seen;
+static uint8_t started,active,acc_pending,adc_phase,init_service_seen,ai_alert_active,clear_mcu_alert;
 static uint8_t acc_stale,adc_stale,pressure_ready,piezo_ready,strap_ready;
 #if BOARD_ENABLE_LCD
 static uint8_t lcd_phase,shown,lcd_ready;
@@ -41,6 +41,7 @@ void HW_Init(void)
 {
     sample=(SensorData){0};hw_last_sample=sample;
     started=active=acc_pending=adc_phase=acc_stale=adc_stale=init_service_seen=0;
+    ai_alert_active=0;clear_mcu_alert=0;
     pressure_ready=piezo_ready=0;
     hw_samples_processed=hw_missed_slots=hw_late_slots=0;
     hw_acc_timeouts=hw_adc_timeouts=hw_acc_errors=hw_adc_errors=0;
@@ -168,6 +169,12 @@ static void publish_sample(uint8_t late)
     /* Ensure serial valid flags reflect the same limits as feature extraction. */
     if(sample.x < ACC_RAW_MIN || sample.x>ACC_RAW_MAX || sample.y < ACC_RAW_MIN ||
        sample.y>ACC_RAW_MAX || sample.z < ACC_RAW_MIN || sample.z>ACC_RAW_MAX) sample.acc_ok=0;
+    if(!sample.strap) ai_alert_active=0u;
+    if(app_state==ALERT) {
+        if(clear_mcu_alert || !sample.strap) sample.button=1u;
+    } else {
+        clear_mcu_alert=0u;
+    }
     hw_last_sample=sample;
     APP_Step(sample);
     ++hw_samples_processed;
@@ -175,8 +182,19 @@ static void publish_sample(uint8_t late)
 
 static void service_outputs(uint32_t now)
 {
+    uint8_t alert_on;
+    if(ai_prediction==1u) {
+        ai_alert_active=1u;
+        ai_prediction=0u;
+    } else if(ai_prediction==2u && ai_confidence==100u) {
+        ai_alert_active=0u;
+        clear_mcu_alert=1u;
+        ai_prediction=0u;
+        ai_confidence=0u;
+    }
+    alert_on=led_red || ai_alert_active;
     /* Use live timer for the physical beep pattern, not synthetic time. */
-    buzzer=led_red && ((now/BEEP_MS)%2u==0);
+    buzzer=alert_on && ((now/BEEP_MS)%2u==0);
 #if BOARD_ENABLE_BLUE_LED
     if(blue_ready) LED_SetState(LED_BLUE,led_blue);
 #endif
@@ -185,7 +203,8 @@ static void service_outputs(uint32_t now)
 #endif
 #if BOARD_ENABLE_LCD
     if(lcd_ready) {
-        uint8_t display=(warning && app_state==NORMAL)?4:(uint8_t)app_state;
+        uint8_t display=(warning && app_state==NORMAL)?4u:(uint8_t)app_state;
+        if(ai_alert_active && app_state<CONFIRMED) display=3u;
         LCD_Task();
         if(LCD_GetStatus()==LCD_READY) {
             if(!lcd_phase && shown!=display) {

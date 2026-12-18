@@ -9,7 +9,7 @@
 
 #define ADXL345_ADDRESS             ADXL345_ADDRESS_LOW
 #define ADXL345_ID_VALUE            0xE5
-#define ADXL345_DATA_FORMAT_VALUE   0x08
+#define ADXL345_DATA_FORMAT_VALUE   0x0B
 #define ADXL345_POWER_VALUE         0x08
 
 unsigned char ADXL345_InitState = 0;

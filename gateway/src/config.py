@@ -80,6 +80,12 @@ class GatewayConfig:
     offline_timeout_s: float = 8.0
     telemetry_interval_s: float = 1.0
     cooldown_s: float = 10.0
+    tabletop_shake: bool = False
+    tabletop_delta_ms2: float = 10.0
+    require_support: bool = False
+    velostat_delta: int = 60
+    piezo_threshold: int = 24
+    fusion_window_s: float = 2.5
 
     def __post_init__(self) -> None:
         if self.fusion_mode not in VALID_FUSION_MODES:
@@ -95,6 +101,14 @@ class GatewayConfig:
             raise ValueError("offline_timeout_s must be positive.")
         if self.cooldown_s < 0:
             raise ValueError("cooldown_s cannot be negative.")
+        if self.tabletop_delta_ms2 <= 0:
+            raise ValueError("tabletop_delta_ms2 must be positive.")
+        if self.velostat_delta <= 0:
+            raise ValueError("velostat_delta must be positive.")
+        if self.piezo_threshold <= 0:
+            raise ValueError("piezo_threshold must be positive.")
+        if self.fusion_window_s <= 0:
+            raise ValueError("fusion_window_s must be positive.")
 
     @classmethod
     def from_env(cls) -> "GatewayConfig":
@@ -118,4 +132,13 @@ class GatewayConfig:
                 os.getenv("GATEWAY_TELEMETRY_INTERVAL_S", "1.0")
             ),
             cooldown_s=float(os.getenv("GATEWAY_COOLDOWN_S", "10.0")),
+            tabletop_shake=os.getenv("GATEWAY_TABLETOP_SHAKE", "").strip().lower()
+            in ("1", "true", "yes"),
+            tabletop_delta_ms2=float(
+                os.getenv("GATEWAY_TABLETOP_DELTA_MS2", "10.0")
+            ),
+            require_support=os.getenv("GATEWAY_REQUIRE_SUPPORT", "").strip().lower()
+            in ("1", "true", "yes"),
+            velostat_delta=int(os.getenv("GATEWAY_VELOSTAT_DELTA", "60")),
+            piezo_threshold=int(os.getenv("GATEWAY_PIEZO_THRESHOLD", "24")),
         )

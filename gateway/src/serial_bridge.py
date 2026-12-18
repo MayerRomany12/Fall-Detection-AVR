@@ -43,6 +43,7 @@ def run_serial_loop(
                             advisory: Optional[bytes] = pipeline.process_frame(frame)
                             if send_advisory and advisory is not None:
                                 port_handle.write(advisory)
+                                port_handle.flush()
             except (serial.SerialException, OSError) as exc:
                 pipeline.check_offline()
                 print(

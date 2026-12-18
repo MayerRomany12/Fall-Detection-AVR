@@ -14,6 +14,7 @@ import '../models/user_model.dart';
 import '../services/auth_service.dart';
 import '../services/contacts_service.dart';
 import '../services/fall_events_service.dart';
+import '../services/notification_service.dart';
 import '../services/telemetry_service.dart';
 
 // Connects HomeScreen to live Firestore streams (user profile, device telemetry,
@@ -34,18 +35,48 @@ class LiveHomeScreenConnector extends StatefulWidget {
 
 class _LiveHomeScreenConnectorState extends State<LiveHomeScreenConnector> {
   Timer? _recencyTimer;
-  DateTime _now = DateTime.now();
+  late Stream<UserModel?> _userStream;
+  late Stream<List<FallEventModel>> _eventsStream;
+  late Stream<List<ContactModel>> _contactsStream;
+  String? _telemetryDeviceId;
+  Stream<SensorModel>? _telemetryStream;
 
   @override
   void initState() {
     super.initState();
+    _initUserStreams();
     _recencyTimer = Timer.periodic(const Duration(seconds: 5), (_) {
       if (mounted) {
-        setState(() {
-          _now = DateTime.now();
-        });
+        setState(() {});
       }
     });
+  }
+
+  void _initUserStreams() {
+    _userStream = AuthService.instance.watchUserProfile(widget.uid);
+    _eventsStream = FallEventsService.instance.watchFallEvents(widget.uid);
+    _contactsStream = ContactsService.instance.watchContacts(widget.uid);
+  }
+
+  Stream<SensorModel> _resolveTelemetryStream(String? deviceId) {
+    if (_telemetryStream == null || _telemetryDeviceId != deviceId) {
+      _telemetryDeviceId = deviceId;
+      _telemetryStream = TelemetryService.instance.watchLatestTelemetry(deviceId);
+      if (deviceId != null && deviceId.trim().isNotEmpty) {
+        unawaited(NotificationService.instance.subscribeToDevice(deviceId));
+      }
+    }
+    return _telemetryStream!;
+  }
+
+  @override
+  void didUpdateWidget(covariant LiveHomeScreenConnector oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.uid != widget.uid) {
+      _initUserStreams();
+      _telemetryDeviceId = null;
+      _telemetryStream = null;
+    }
   }
 
   @override
@@ -57,20 +88,20 @@ class _LiveHomeScreenConnectorState extends State<LiveHomeScreenConnector> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<UserModel?>(
-      stream: AuthService.instance.watchUserProfile(widget.uid),
+      stream: _userStream,
       builder: (BuildContext context, AsyncSnapshot<UserModel?> userSnap) {
         final UserModel? activeUser = userSnap.data;
         final String? deviceId = activeUser?.linkedDeviceId;
 
         return StreamBuilder<SensorModel>(
-          stream: TelemetryService.instance.watchLatestTelemetry(deviceId),
+          stream: _resolveTelemetryStream(deviceId),
           initialData: const SensorModel(),
           builder: (BuildContext context, AsyncSnapshot<SensorModel> sensorSnap) {
             final SensorModel activeSensor =
                 sensorSnap.data ?? const SensorModel();
 
             return StreamBuilder<List<FallEventModel>>(
-              stream: FallEventsService.instance.watchFallEvents(widget.uid),
+              stream: _eventsStream,
               initialData: const <FallEventModel>[],
               builder: (
                 BuildContext context,
@@ -80,7 +111,7 @@ class _LiveHomeScreenConnectorState extends State<LiveHomeScreenConnector> {
                     eventsSnap.data ?? const <FallEventModel>[];
 
                 return StreamBuilder<List<ContactModel>>(
-                  stream: ContactsService.instance.watchContacts(widget.uid),
+                  stream: _contactsStream,
                   initialData: const <ContactModel>[],
                   builder: (
                     BuildContext context,
@@ -94,7 +125,7 @@ class _LiveHomeScreenConnectorState extends State<LiveHomeScreenConnector> {
                       sensor: activeSensor,
                       fallEvents: events,
                       contactsCount: contacts.length,
-                      referenceTime: _now,
+                      referenceTime: DateTime.now(),
                     );
                   },
                 );

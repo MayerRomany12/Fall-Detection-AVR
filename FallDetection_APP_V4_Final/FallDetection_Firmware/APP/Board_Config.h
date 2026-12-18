@@ -15,20 +15,20 @@
 #define BOARD_PIEZO_CHANNEL 7u /* PA7 wiring confirmed by user; electrical protection must be verified before flashing */
 #define BOARD_STRAP_PORT DIO_PORTB
 #define BOARD_STRAP_PIN DIO_PIN3
-#define BOARD_STRAP_CLOSED_STATE 1u /* HAL PRESSED; verify strap mechanics */
+#define BOARD_STRAP_CLOSED_STATE 0u /* Inverted: unpressed (RELEASED) = strap closed/worn; pressing opens strap */
 #ifndef BOARD_ENABLE_LCD
 #define BOARD_ENABLE_LCD 1
 #endif
 /* PC2 and PC5 are JTAG pins; enable only after confirming JTAG disabled,
  * actual board connections/active polarity and appropriate DIP settings. */
 #ifndef BOARD_JTAG_PINS_VERIFIED
-#define BOARD_JTAG_PINS_VERIFIED 0
+#define BOARD_JTAG_PINS_VERIFIED 1
 #endif
 #ifndef BOARD_ENABLE_BLUE_LED
 #define BOARD_ENABLE_BLUE_LED 0
 #endif
 #ifndef BOARD_ENABLE_BUZZER
-#define BOARD_ENABLE_BUZZER 0
+#define BOARD_ENABLE_BUZZER 1
 #endif
 #define BOARD_BUZZER_PORT DIO_PORTC
 #define BOARD_BUZZER_PIN DIO_PIN5

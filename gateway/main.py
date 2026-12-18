@@ -67,6 +67,34 @@ def _build_parser() -> argparse.ArgumentParser:
         default="x,y,z",
         help="Axis orientation mapping for ML model (default: x,y,z)",
     )
+    parser.add_argument(
+        "--tabletop-shake",
+        action="store_true",
+        help="Trigger fall alerts on sharp horizontal up/down or left/right board movements without requiring a tilt",
+    )
+    parser.add_argument(
+        "--tabletop-delta",
+        type=float,
+        default=10.0,
+        help="Dynamic acceleration threshold in m/s^2 for --tabletop-shake (default: 10.0)",
+    )
+    parser.add_argument(
+        "--require-support",
+        action="store_true",
+        help="Require Velostat pressure or Piezo impact alongside ADXL345 motion within 2.5s",
+    )
+    parser.add_argument(
+        "--velostat-delta",
+        type=int,
+        default=60,
+        help="Velostat ADC delta threshold for --require-support (default: 60)",
+    )
+    parser.add_argument(
+        "--piezo-threshold",
+        type=int,
+        default=24,
+        help="Piezo ADC threshold for --require-support (default: 24)",
+    )
     parser.add_argument("--device-id", default="device_001")
     parser.add_argument("--owner-uid", default=None)
     parser.add_argument(
@@ -128,6 +156,11 @@ def main() -> int:
         serial_baud=args.baud,
         fusion_mode=args.fusion_mode,
         axis_map=parse_axis_map(args.axis_map),
+        tabletop_shake=args.tabletop_shake,
+        tabletop_delta_ms2=args.tabletop_delta,
+        require_support=args.require_support,
+        velostat_delta=args.velostat_delta,
+        piezo_threshold=args.piezo_threshold,
     )
 
     fallback_raw = args.fallback_emails.strip() or os.getenv(

@@ -73,6 +73,11 @@ class SensorModel {
     this.x = 0.0,
     this.y = 0.0,
     this.z = 0.0,
+    this.velostat = 0,
+    this.piezo = 0,
+    this.strapClosed = true,
+    this.velostatOk = false,
+    this.piezoOk = false,
     this.isConnected = false,
     this.isFallDetected = false,
     this.lastDataReceived,
@@ -86,6 +91,11 @@ class SensorModel {
   final double x;
   final double y;
   final double z;
+  final int velostat;
+  final int piezo;
+  final bool strapClosed;
+  final bool velostatOk;
+  final bool piezoOk;
   final bool isConnected;
   final bool isFallDetected;
   final DateTime? lastDataReceived;
@@ -101,7 +111,7 @@ class SensorModel {
     }
     final DateTime now = referenceTime ?? DateTime.now();
     final Duration age = now.difference(lastDataReceived!);
-    return !age.isNegative && age <= maxAge;
+    return age >= const Duration(seconds: -30) && age <= maxAge;
   }
 
   // Normal appears ONLY when connected, data is recent, and device status is normal.
@@ -126,6 +136,11 @@ class SensorModel {
       'x': x,
       'y': y,
       'z': z,
+      'velostat': velostat,
+      'piezo': piezo,
+      'strapClosed': strapClosed,
+      'velostatOk': velostatOk,
+      'piezoOk': piezoOk,
       'isConnected': isConnected,
       'isFallDetected': isFallDetected,
       'lastDataReceived': lastDataReceived?.toUtc().toIso8601String(),
@@ -174,6 +189,11 @@ class SensorModel {
       x: ModelConverters.parseDouble(map['x']),
       y: ModelConverters.parseDouble(map['y']),
       z: ModelConverters.parseDouble(map['z']),
+      velostat: ModelConverters.parseInt(map['velostat']),
+      piezo: ModelConverters.parseInt(map['piezo']),
+      strapClosed: map['strapClosed'] != false,
+      velostatOk: map['velostatOk'] == true,
+      piezoOk: map['piezoOk'] == true,
       isConnected: map['isConnected'] == true,
       isFallDetected: map['isFallDetected'] == true,
       lastDataReceived: lastReceived,

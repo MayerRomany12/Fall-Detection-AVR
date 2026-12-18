@@ -106,35 +106,99 @@ class SensorReadingsCard extends StatelessWidget {
                   endIndent: 4,
                   color: AppColors.border,
                 ),
-                Expanded(
-                  child: _AxisColumn(
-                    icon: Icons.open_in_full_rounded,
-                    iconColor: AppColors.navy,
-                    axisLabel: AppStrings.zAxisLabel,
-                    valueText: hasRecent ? sensor.z.toStringAsFixed(2) : '--',
+                  Expanded(
+                    child: _AxisColumn(
+                      icon: Icons.open_in_full_rounded,
+                      iconColor: AppColors.navy,
+                      axisLabel: AppStrings.zAxisLabel,
+                      valueText: hasRecent ? sensor.z.toStringAsFixed(2) : '--',
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
-    );
+            const Divider(
+              height: 24,
+              thickness: 1,
+              color: AppColors.border,
+            ),
+            IntrinsicHeight(
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: _AxisColumn(
+                      icon: Icons.compress_rounded,
+                      iconColor: AppColors.teal,
+                      axisLabel: 'Velostat',
+                      valueText: hasRecent && sensor.velostatOk
+                          ? '${sensor.velostat}'
+                          : '--',
+                      unitText: 'ADC (PA0)',
+                    ),
+                  ),
+                  const VerticalDivider(
+                    width: 1,
+                    thickness: 1,
+                    indent: 4,
+                    endIndent: 4,
+                    color: AppColors.border,
+                  ),
+                  Expanded(
+                    child: _AxisColumn(
+                      icon: Icons.sensors_rounded,
+                      iconColor: AppColors.primaryBlue,
+                      axisLabel: 'Piezo',
+                      valueText: hasRecent && sensor.piezoOk
+                          ? '${sensor.piezo}'
+                          : '--',
+                      unitText: 'ADC (PA7)',
+                    ),
+                  ),
+                  const VerticalDivider(
+                    width: 1,
+                    thickness: 1,
+                    indent: 4,
+                    endIndent: 4,
+                    color: AppColors.border,
+                  ),
+                  Expanded(
+                    child: _AxisColumn(
+                      icon: sensor.strapClosed
+                          ? Icons.verified_user_rounded
+                          : Icons.warning_amber_rounded,
+                      iconColor: sensor.strapClosed
+                          ? AppColors.success
+                          : AppColors.danger,
+                      axisLabel: 'Strap',
+                      valueText: hasRecent
+                          ? (sensor.strapClosed ? 'Closed' : 'Open')
+                          : '--',
+                      unitText: 'PB3',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
   }
-}
 
-class _AxisColumn extends StatelessWidget {
-  const _AxisColumn({
-    required this.icon,
-    required this.iconColor,
-    required this.axisLabel,
-    required this.valueText,
-  });
+  class _AxisColumn extends StatelessWidget {
+    const _AxisColumn({
+      required this.icon,
+      required this.iconColor,
+      required this.axisLabel,
+      required this.valueText,
+      this.unitText = AppStrings.accelerationUnit,
+    });
 
-  final IconData icon;
-  final Color iconColor;
-  final String axisLabel;
-  final String valueText;
+    final IconData icon;
+    final Color iconColor;
+    final String axisLabel;
+    final String valueText;
+    final String unitText;
 
   @override
   Widget build(BuildContext context) {
@@ -177,9 +241,9 @@ class _AxisColumn extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 2),
-          const Text(
-            AppStrings.accelerationUnit,
-            style: TextStyle(
+          Text(
+            unitText,
+            style: const TextStyle(
               color: AppColors.secondaryText,
               fontSize: 12,
               fontWeight: FontWeight.w500,
